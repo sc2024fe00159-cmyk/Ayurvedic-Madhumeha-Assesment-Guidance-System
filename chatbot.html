@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Chatbot</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Chat Box */
+.chat-box {
+    width: 400px;
+    height: 500px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.2);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Messages */
+.messages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    color: white;
+}
+
+.msg {
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 80%;
+}
+
+.user {
+    background: #ff4d88;
+    align-self: flex-end;
+}
+
+.bot {
+    background: rgba(255,255,255,0.3);
+}
+
+/* Input */
+.input-area {
+    display: flex;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 10px;
+    background: #ff4d88;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Next Button */
+.next-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #ff4d88;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<div class="chat-box">
+    <div class="messages" id="messages"></div>
+
+```
+<div class="input-area">
+    <input type="text" id="msg" placeholder="Ask about Madhumeha...">
+    <button onclick="sendMessage()">Send</button>
+</div>
+```
+
+</div>
+
+<!-- ✅ NEXT BUTTON -->
+
+<button class="next-btn" onclick="goToFeedback()">
+    Next → Feedback
+</button>
+
+<script>
+// Knowledge base
+const knowledge = [
+    {
+        keywords: ["madhumeha", "diabetes"],
+        answers: [
+            "Madhumeha is an Ayurvedic condition similar to diabetes.",
+            "It is a metabolic disorder where sugar levels increase."
+        ]
+    },
+    {
+        keywords: ["symptoms"],
+        answers: [
+            "Symptoms include thirst, frequent urination, fatigue.",
+            "You may feel weakness and increased hunger."
+        ]
+    },
+    {
+        keywords: ["diet", "food"],
+        answers: [
+            "Avoid sugar and junk food. Eat green vegetables.",
+            "Take karela, neem, and barley."
+        ]
+    },
+    {
+        keywords: ["exercise", "yoga"],
+        answers: [
+            "Do daily walking and yoga.",
+            "Try pranayama and Surya Namaskar."
+        ]
+    },
+    {
+        keywords: ["treatment"],
+        answers: [
+            "Consult an Ayurvedic doctor for proper treatment.",
+            "Treatment includes herbs and lifestyle changes."
+        ]
+    }
+];
+
+// Smart reply
+function getBotReply(input) {
+    input = input.toLowerCase();
+
+    for (let item of knowledge) {
+        for (let key of item.keywords) {
+            if (input.includes(key)) {
+                let i = Math.floor(Math.random() * item.answers.length);
+                return item.answers[i];
+            }
+        }
+    }
+
+    return "Please consult an Ayurvedic doctor for guidance.";
+}
+
+// Send message
+function sendMessage() {
+    let input = document.getElementById("msg");
+    let message = input.value.trim();
+
+    if (message === "") return;
+
+    let messagesDiv = document.getElementById("messages");
+
+    messagesDiv.innerHTML += `<div class="msg user">${message}</div>`;
+
+    let reply = getBotReply(message);
+    messagesDiv.innerHTML += `<div class="msg bot">${reply}</div>`;
+
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+    input.value = "";
+}
+
+// ✅ GO TO FEEDBACK PAGE
+function goToFeedback() {
+    window.location.href = "feedback.html";
+}
+</script>
+
+</body>
+</html>

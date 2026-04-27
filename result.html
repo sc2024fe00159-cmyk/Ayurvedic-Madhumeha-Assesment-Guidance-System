@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Result</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    color: white;
+}
+
+.container {
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    width: 400px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* Score Circle */
+.score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    font-weight: bold;
+    background: rgba(255,255,255,0.3);
+}
+
+/* Risk Colors */
+.low { background: rgba(0, 200, 0, 0.5); }
+.medium { background: rgba(255, 193, 7, 0.6); }
+.high { background: rgba(255, 0, 0, 0.6); }
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #ff4d88;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+</style>
+
+</head>
+<body onload="calculateResult()">
+
+<div class="container">
+    <h2>Assessment Report</h2>
+
+```
+<div id="scoreBox" class="score-circle"></div>
+
+<div id="resultText"></div>
+
+<button onclick="window.location.href='chatbot.html'">
+    Go to Chatbot
+</button>
+```
+
+</div>
+
+<script>
+function calculateResult() {
+    let score = 0;
+
+    // ✅ FIX: 20 QUESTIONS ONLY
+    for(let i = 1; i <= 20; i++) {
+        let answer = localStorage.getItem("q"+i);
+        if(answer) {
+            score += parseInt(answer);
+        }
+    }
+
+    let risk = "";
+    let message = "";
+
+    // ✅ UPDATED SCORING FOR 20
+    if(score <= 6) {
+        risk = "low";
+        message = "🟢 Low Risk: You seem healthy. Maintain a good Ayurvedic lifestyle.";
+    }
+    else if(score <= 12) {
+        risk = "medium";
+        message = "🟡 Medium Risk: You may be at risk of Madhumeha. Improve your diet and lifestyle.";
+    }
+    else {
+        risk = "high";
+        message = `
+        🔴 High Risk: You may have Madhumeha.<br><br>
+        <b>Please consult the Mahatma Gandhi Ayurved Hospital Salod(H), Wardha.</b><br><br>
+        <small>This is a preliminary assessment, not a medical diagnosis.</small>
+        `;
+    }
+
+    // ✅ SHOW SCORE /20
+    document.getElementById("scoreBox").innerHTML = score + "/20";
+    document.getElementById("scoreBox").classList.add(risk);
+
+    document.getElementById("resultText").innerHTML = "<p>" + message + "</p>";
+}
+</script>
+
+</body>
+</html>

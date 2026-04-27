@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Feedback</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+}
+
+/* Floating shapes */
+body::before, body::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    animation: float 8s infinite ease-in-out;
+}
+
+body::before {
+    width: 200px;
+    height: 200px;
+    top: 10%;
+    left: 10%;
+}
+
+body::after {
+    width: 250px;
+    height: 250px;
+    bottom: 10%;
+    right: 10%;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+}
+
+/* Glass container */
+.container {
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.2);
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+/* Inputs */
+select, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 10px;
+    background: rgba(255,255,255,0.3);
+    color: white;
+}
+
+textarea::placeholder {
+    color: #eee;
+}
+
+/* Button */
+button {
+    margin-top: 15px;
+    padding: 10px;
+    background: #ff4d88;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e6005c;
+    transform: scale(1.05);
+}
+
+#status {
+    margin-top: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Feedback Form</h2>
+
+```
+<label>Rate your experience:</label>
+<select id="rating">
+    <option value="">Select Rating</option>
+    <option>⭐</option>
+    <option>⭐⭐</option>
+    <option>⭐⭐⭐</option>
+    <option>⭐⭐⭐⭐</option>
+    <option>⭐⭐⭐⭐⭐</option>
+</select>
+
+<textarea id="feedbackText" placeholder="Enter your feedback..."></textarea>
+
+<button onclick="saveFeedback()">Submit</button>
+
+<p id="status"></p>
+```
+
+</div>
+
+<script>
+function saveFeedback() {
+    let rating = document.getElementById("rating").value;
+    let text = document.getElementById("feedbackText").value;
+
+    if(rating === "" || text === "") {
+        document.getElementById("status").innerText = "Please fill all fields!";
+        return;
+    }
+
+    let feedback = {
+        rating: rating,
+        message: text,
+        time: new Date().toLocaleString()
+    };
+
+    let all = JSON.parse(localStorage.getItem("feedback")) || [];
+    all.push(feedback);
+
+    localStorage.setItem("feedback", JSON.stringify(all));
+
+    document.getElementById("status").innerText = "✅ Thank You! Feedback submitted successfully!";
+    
+    document.getElementById("feedbackText").value = "";
+}
+</script>
+
+</body>
+</html>
